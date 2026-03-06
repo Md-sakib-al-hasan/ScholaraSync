@@ -1,0 +1,87 @@
+model Event {
+    id                  String        @id @default(uuid())
+    title               String
+    description         String
+    isPublic            Boolean       @default(false)
+    isPaid              Boolean       @default(false)
+    price               Int
+    category            EventCategory
+    location            String?
+    platform            String?
+    meetingLink         String?
+    meetingLinkPassword String?
+    registrationStart   DateTime
+    registrationEnd     DateTime
+    eventStartTime      DateTime
+    eventEndTime        DateTime
+    seat                Int
+    eventBanner         String?
+    status              EventStatus
+    eventType           EventType     @default(OFFLINE)
+    createdAt           DateTime      @default(now())
+    updatedAt           DateTime      @updatedAt
+
+    reviewId String?
+    ownerId  String
+    inviteId String?
+    payments Payment[]
+
+    participant Participant[]
+
+    invite       Invite?        @relation(fields: [inviteId], references: [id])
+    owner        User           @relation(fields: [ownerId], references: [id])
+    review       Review[]
+    notification Notification[]
+
+    @@map("events")
+}
+
+model Notification {
+    id        String   @id @default(uuid())
+    userId    String
+    eventId   String
+    message   String
+    read      Boolean  @default(false)
+    readUser  Boolean  @default(false)
+    user      User     @relation(fields: [userId], references: [id])
+    event     Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
+
+model Participant {
+    id        String             @id @default(uuid())
+    eventId   String
+    userId    String
+    status    ParticipantStatus?
+    createdAt DateTime           @default(now())
+    updatedAt DateTime           @updatedAt
+
+    event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+    user  User  @relation(fields: [userId], references: [id])
+
+    @@map("participants")
+}
+
+model Invite {
+    id      String       @id @default(uuid())
+    eventId String
+    hostId  String
+    status  InviteStatus @default(PENDING)
+    email   String
+    event   Event[]
+}
+
+model Review {
+    id      String @id @default(uuid())
+    eventId String
+    userId  String
+    content String
+    rating  Int
+
+    event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+    user  User  @relation(fields: [userId], references: [id])
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}

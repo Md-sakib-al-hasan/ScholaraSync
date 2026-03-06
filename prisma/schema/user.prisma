@@ -1,0 +1,29 @@
+model User {
+    id                 String         @id @default(uuid())
+    name               String?
+    email              String         @unique
+    password           String
+    needPasswordChange Boolean        @default(true)
+    contactNumber      String?
+    role               UserRole?      @default(USER)
+    gender             Gender?
+    photo              String?
+    status             UserStatus     @default(ACTIVE)
+    createdAt          DateTime       @default(now())
+    updatedAt          DateTime       @updatedAt
+    Event              Event[]
+    Participant        Participant[]
+    Payment            Payment[]
+    Review             Review[]
+    notification       Notification[]
+
+    @@map("users")
+}
+
+model NewsletterSubscriber {
+    id        String   @id @default(uuid())
+    email     String
+    createdAt DateTime @default(now())
+
+    @@map("subscribers")
+}

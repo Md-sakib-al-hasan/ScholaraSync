@@ -2,6 +2,7 @@ import express from "express";
 import { AuthRoutes } from "../../modules/Auth/auth.routes";
 import { UserRoutes } from "../../modules/User/user.routes";
 import { StudentRoutes } from "../../modules/Student/student.routes";
+import { AdminRoutes } from "../../modules/Admin/admin.routes";
 import { TeacherRoutes } from "../../modules/Teacher/teacher.routes";
 
 
@@ -20,7 +21,10 @@ const moduleRoutes: { path: string; route: any }[] = [
         path: '/students',
         route: StudentRoutes
     },
-
+    {
+        path: '/admins',
+        route: AdminRoutes
+    },
     {
         path: '/teachers',
         route: TeacherRoutes

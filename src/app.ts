@@ -2,6 +2,8 @@ import express, { NextFunction, Application, Request, Response } from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser"
 import router from "./app/routes";
+import globalErrorHandler from "./app/middlewares/globalErrorHandler";
+import notFoundHandler from "./app/middlewares/notFoundHandler";
 
 
 const app: Application = express();
@@ -23,11 +25,11 @@ app.get("/", (req: Request, res: Response) => {
 
 app.use("/api/v1", router);
 
-// // Global Error Handler
-// app.use(globalErrorHandler);
+// Global Error Handler
+app.use(globalErrorHandler);
 
-// // Not Found
-// app.use(notFoundHandler)
+// Not Found
+app.use(notFoundHandler)
 
 
 

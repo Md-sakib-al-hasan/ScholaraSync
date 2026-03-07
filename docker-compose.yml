@@ -1,18 +1,34 @@
-version: '3.8'
+
 
 services:
+  app:
+    build: .
+    container_name: scholara-sync-app
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@db:5432/scholara_sync?schema=public
+    depends_on:
+      - db
+    volumes:
+      - .:/app
+      - /app/node_modules
+
   db:
     image: postgres:16-alpine
-    container_name: eventlyze-postgres
+    container_name: scholara-sync-postgres
     restart: always
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
-      POSTGRES_DB: eventlyze
+      POSTGRES_DB: scholara_sync
     ports:
-      - "5432:5432"
+      - "5437:5432"
     volumes:
       - ./postgres_data:/var/lib/postgresql/data
 
 volumes:
   postgres_data:
+

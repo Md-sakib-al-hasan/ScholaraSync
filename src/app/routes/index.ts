@@ -2,9 +2,7 @@ import express from "express";
 
 const router = express.Router();
 
-const moduleRoutes = [
-
-
+const moduleRoutes: { path: string; route: any }[] = [
 
 ];
 

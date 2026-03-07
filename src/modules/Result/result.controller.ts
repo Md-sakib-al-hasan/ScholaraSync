@@ -4,24 +4,26 @@ import sendResponse from "../../app/shared/sendResponse";
 import { ResultService } from "./result.service";
 import pick from "../../app/shared/pick";
 
+
+
 const createResult = catchAsync(async (req, res) => {
     const result = await ResultService.createResult(req.body);
     sendResponse(res, {
         statusCode: StatusCodes.CREATED,
         success: true,
-        message: "Result created successfully",
+        message: "Academic record instantiated successfully.",
         data: result,
     });
 });
 
 const getAllResults = catchAsync(async (req, res) => {
-    const filters = pick(req.query, ["searchTerm", "studentId", "courseId", "grade"]);
+    const filters = pick(req.query, ["searchTerm", "studentId", "courseId", "grade", "instituteId"]);
     const options = pick(req.query, ["limit", "page", "sortBy", "sortOrder"]);
     const result = await ResultService.getAllResults(filters, options as any);
     sendResponse(res, {
         statusCode: StatusCodes.OK,
         success: true,
-        message: "Results fetched successfully",
+        message: "Result set retrieved successfully.",
         meta: result.meta,
         data: result.data,
     });
@@ -32,7 +34,7 @@ const getSingleResult = catchAsync(async (req, res) => {
     sendResponse(res, {
         statusCode: StatusCodes.OK,
         success: true,
-        message: "Result fetched successfully",
+        message: "Record details fetched.",
         data: result,
     });
 });
@@ -42,7 +44,7 @@ const updateResult = catchAsync(async (req, res) => {
     sendResponse(res, {
         statusCode: StatusCodes.OK,
         success: true,
-        message: "Result updated successfully",
+        message: "Academic record mutation successful.",
         data: result,
     });
 });
@@ -52,7 +54,7 @@ const deleteResult = catchAsync(async (req, res) => {
     sendResponse(res, {
         statusCode: StatusCodes.OK,
         success: true,
-        message: "Result deleted successfully",
+        message: "Academic record purged successfully.",
         data: result,
     });
 });
@@ -62,7 +64,7 @@ const getResultsByInstitute = catchAsync(async (req, res) => {
     sendResponse(res, {
         statusCode: StatusCodes.OK,
         success: true,
-        message: "Institute results fetched successfully",
+        message: "Aggregate institute results retrieved.",
         data: result,
     });
 });
@@ -72,7 +74,7 @@ const getTopCoursesPerYear = catchAsync(async (req, res) => {
     sendResponse(res, {
         statusCode: StatusCodes.OK,
         success: true,
-        message: "Top courses fetched successfully",
+        message: "Historical course performance analytics fetched.",
         data: result,
     });
 });
@@ -83,7 +85,7 @@ const getTopRankingStudents = catchAsync(async (req, res) => {
     sendResponse(res, {
         statusCode: StatusCodes.OK,
         success: true,
-        message: "Top ranking students fetched successfully",
+        message: "Leaderboard data successfully generated.",
         data: result,
     });
 });

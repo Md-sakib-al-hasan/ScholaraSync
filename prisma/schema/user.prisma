@@ -1,6 +1,8 @@
 enum UserRole {
     SUPER_ADMIN
     ADMIN
+    STUDENT
+    TEACHER
     USER
 }
 
@@ -28,6 +30,10 @@ model User {
     needPasswordChange Boolean    @default(true)
     createdAt          DateTime   @default(now())
     updatedAt          DateTime   @updatedAt
+
+    student Student?
+    teacher Teacher?
+    admin   Admin?
 
     @@map("users")
 }

@@ -1,6 +1,10 @@
 import express from "express";
 import { AuthRoutes } from "../../modules/Auth/auth.routes";
 import { UserRoutes } from "../../modules/User/user.routes";
+import { StudentRoutes } from "../../modules/Student/student.routes";
+import { AdminRoutes } from "../../modules/Admin/admin.routes";
+import { TeacherRoutes } from "../../modules/Teacher/teacher.routes";
+
 
 const router = express.Router();
 
@@ -12,7 +16,13 @@ const moduleRoutes: { path: string; route: any }[] = [
     {
         path: '/user',
         route: UserRoutes
-    }
+    },
+    {
+        path: '/students',
+        route: StudentRoutes
+    },
+
+
 ];
 
 moduleRoutes.forEach((route) => router.use(route.path, route.route));

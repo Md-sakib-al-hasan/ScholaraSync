@@ -3,11 +3,14 @@ model Student {
     name        String
     email       String   @unique
     instituteId String
+    userId      String   @unique
     createdAt   DateTime @default(now())
     updatedAt   DateTime @updatedAt
 
+    user      User      @relation(fields: [userId], references: [id])
     institute Institute @relation(fields: [instituteId], references: [id])
     results   Result[]
 
+    @@index([instituteId])
     @@map("students")
 }

@@ -10,5 +10,7 @@ model Result {
     student Student @relation(fields: [studentId], references: [id])
     course  Course  @relation(fields: [courseId], references: [id])
 
+    @@index([studentId])
+    @@index([courseId])
     @@map("results")
 }

@@ -22,5 +22,6 @@ export default {
   emailSender: {
     email: process.env.EMAIL,
     app_password: process.env.APP_PASSWORD
-  }
+  },
+  CLIENT_URL: process.env.CLIENT_URL || "http://localhost:3000"
 };

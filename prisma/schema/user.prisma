@@ -1,1 +1,33 @@
+enum UserRole {
+    SUPER_ADMIN
+    ADMIN
+    USER
+}
 
+enum UserStatus {
+    ACTIVE
+    BLOCKED
+    DELETED
+}
+
+enum Gender {
+    MALE
+    FEMALE
+}
+
+model User {
+    id                 String     @id @default(uuid())
+    name               String?
+    email              String     @unique
+    password           String
+    contactNumber      String?
+    photo              String?
+    gender             Gender?    @default(MALE)
+    role               UserRole   @default(USER)
+    status             UserStatus @default(ACTIVE)
+    needPasswordChange Boolean    @default(true)
+    createdAt          DateTime   @default(now())
+    updatedAt          DateTime   @updatedAt
+
+    @@map("users")
+}

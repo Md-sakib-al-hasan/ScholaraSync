@@ -57,7 +57,10 @@ const getAllResults = async (filters: any, options: IPaginationOptions) => {
                 : { createdAt: "desc" },
         include: {
             student: {
-                include: {
+                select: {
+                    id: true,
+                    name: true,
+                    email: true,
                     institute: true,
                 },
             },

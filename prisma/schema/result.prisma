@@ -13,5 +13,6 @@ model Result {
 
     @@index([studentId])
     @@index([courseId])
+    @@index([year])
     @@map("results")
 }

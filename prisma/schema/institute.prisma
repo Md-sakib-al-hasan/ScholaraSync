@@ -9,5 +9,7 @@ model Institute {
 
     students Student[]
 
+    @@index([email])
+    @@index([name])
     @@map("institutes")
 }

@@ -9,5 +9,6 @@ model Course {
 
     results Result[]
 
+    @@index([year])
     @@map("courses")
 }

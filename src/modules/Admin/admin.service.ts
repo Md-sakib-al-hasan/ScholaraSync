@@ -3,6 +3,8 @@ import prisma from "../../app/shared/prisma";
 import { IPaginationOptions } from "../../app/interfaces/pagination";
 import { paginationHelper } from "../../app/helpers/paginationHelper";
 import bcrypt from "bcryptjs";
+import { StatusCodes } from "http-status-codes";
+import AppError from "../../app/errors/AppError";
 
 const createAdmin = async (data: any): Promise<Admin> => {
     const { password, ...adminData } = data;
@@ -103,13 +105,18 @@ const getAllAdmins = async (filters: any, options: IPaginationOptions) => {
     };
 };
 
-const getSingleAdmin = async (id: string): Promise<Admin | null> => {
+const getSingleAdmin = async (id: string): Promise<Admin> => {
     const result = await prisma.admin.findUnique({
         where: { id },
         include: {
             user: true,
         },
     });
+
+    if (!result) {
+        throw new AppError(StatusCodes.NOT_FOUND, "Admin not found");
+    }
+
     return result;
 };
 

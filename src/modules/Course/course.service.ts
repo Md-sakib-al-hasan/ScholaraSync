@@ -2,6 +2,8 @@ import { Course, Prisma } from "@prisma/client";
 import prisma from "../../app/shared/prisma";
 import { IPaginationOptions } from "../../app/interfaces/pagination";
 import { paginationHelper } from "../../app/helpers/paginationHelper";
+import { StatusCodes } from "http-status-codes";
+import AppError from "../../app/errors/AppError";
 
 const createCourse = async (data: Prisma.CourseCreateInput): Promise<Course> => {
     const result = await prisma.course.create({
@@ -64,10 +66,15 @@ const getAllCourses = async (filters: any, options: IPaginationOptions) => {
     };
 };
 
-const getSingleCourse = async (id: string): Promise<Course | null> => {
+const getSingleCourse = async (id: string): Promise<Course> => {
     const result = await prisma.course.findUnique({
         where: { id },
     });
+
+    if (!result) {
+        throw new AppError(StatusCodes.NOT_FOUND, "Course not found");
+    }
+
     return result;
 };
 

@@ -2,6 +2,8 @@ import { Institute, Prisma } from "@prisma/client";
 import prisma from "../../app/shared/prisma";
 import { IPaginationOptions } from "../../app/interfaces/pagination";
 import { paginationHelper } from "../../app/helpers/paginationHelper";
+import { StatusCodes } from "http-status-codes";
+import AppError from "../../app/errors/AppError";
 
 const createInstitute = async (data: Prisma.InstituteCreateInput): Promise<Institute> => {
     const result = await prisma.institute.create({
@@ -64,10 +66,15 @@ const getAllInstitutes = async (filters: any, options: IPaginationOptions) => {
     };
 };
 
-const getSingleInstitute = async (id: string): Promise<Institute | null> => {
+const getSingleInstitute = async (id: string): Promise<Institute> => {
     const result = await prisma.institute.findUnique({
         where: { id },
     });
+
+    if (!result) {
+        throw new AppError(StatusCodes.NOT_FOUND, "Institute not found");
+    }
+
     return result;
 };
 

@@ -3,6 +3,8 @@ import prisma from "../../app/shared/prisma";
 import { IPaginationOptions } from "../../app/interfaces/pagination";
 import { paginationHelper } from "../../app/helpers/paginationHelper";
 import bcrypt from "bcryptjs";
+import { StatusCodes } from "http-status-codes";
+import AppError from "../../app/errors/AppError";
 
 const createTeacher = async (data: any): Promise<Teacher> => {
     const { password, ...teacherData } = data;
@@ -103,13 +105,18 @@ const getAllTeachers = async (filters: any, options: IPaginationOptions) => {
     };
 };
 
-const getSingleTeacher = async (id: string): Promise<Teacher | null> => {
+const getSingleTeacher = async (id: string): Promise<Teacher> => {
     const result = await prisma.teacher.findUnique({
         where: { id },
         include: {
             user: true,
         },
     });
+
+    if (!result) {
+        throw new AppError(StatusCodes.NOT_FOUND, "Teacher not found");
+    }
+
     return result;
 };
 

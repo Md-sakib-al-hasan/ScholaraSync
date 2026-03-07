@@ -2,6 +2,8 @@ import { Result, Prisma } from "@prisma/client";
 import prisma from "../../app/shared/prisma";
 import { IPaginationOptions } from "../../app/interfaces/pagination";
 import { paginationHelper } from "../../app/helpers/paginationHelper";
+import { StatusCodes } from "http-status-codes";
+import AppError from "../../app/errors/AppError";
 
 const createResult = async (data: Prisma.ResultCreateInput): Promise<Result> => {
     const result = await prisma.result.create({
@@ -25,7 +27,7 @@ const getAllResults = async (filters: any, options: IPaginationOptions) => {
     const andConditions: Prisma.ResultWhereInput[] = [];
 
     if (searchTerm) {
-        // Basic search on grade if needed
+
         andConditions.push({
             grade: {
                 contains: searchTerm,
@@ -82,7 +84,7 @@ const getAllResults = async (filters: any, options: IPaginationOptions) => {
     };
 };
 
-const getSingleResult = async (id: string): Promise<Result | null> => {
+const getSingleResult = async (id: string): Promise<Result> => {
     const result = await prisma.result.findUnique({
         where: { id },
         include: {
@@ -94,6 +96,11 @@ const getSingleResult = async (id: string): Promise<Result | null> => {
             course: true,
         },
     });
+
+    if (!result) {
+        throw new AppError(StatusCodes.NOT_FOUND, "Result not found");
+    }
+
     return result;
 };
 
@@ -128,7 +135,7 @@ const deleteResult = async (id: string): Promise<Result> => {
     return result;
 };
 
-// Complex Queries
+
 
 const getResultsByInstitute = async (instituteId: string) => {
     const result = await prisma.result.findMany({
@@ -159,10 +166,10 @@ const getTopCoursesPerYear = async () => {
         },
     });
 
-    // Group by year and take top for each year (simplified for now)
+
     const groupedByYear: any = {};
     result.forEach((course) => {
-        if (course.year === null) return; // Skip courses without a year
+        if (course.year === null) return;
 
         if (!groupedByYear[course.year]) {
             groupedByYear[course.year] = course;
@@ -192,7 +199,7 @@ const getTopRankingStudents = async (limit: number = 10) => {
         take: limit,
     });
 
-    // Calculate average marks for ranking
+
     const rankedStudents = result.map((student) => {
         const totalMarks = student.results.reduce((acc, curr) => acc + curr.marks, 0);
         const avgMarks = student.results.length > 0 ? totalMarks / student.results.length : 0;

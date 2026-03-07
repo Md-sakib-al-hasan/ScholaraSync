@@ -12,6 +12,7 @@ const createTeacher = z.object({
             required_error: "Password is required",
         }),
         contactNumber: z.string().optional(),
+        designation: z.string().optional(),
         gender: z.enum(["MALE", "FEMALE"]).optional(),
     }),
 });
@@ -21,6 +22,7 @@ const updateTeacher = z.object({
         name: z.string().optional(),
         email: z.string().email().optional(),
         contactNumber: z.string().optional(),
+        designation: z.string().optional(),
         gender: z.enum(["MALE", "FEMALE"]).optional(),
     }),
 });

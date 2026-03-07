@@ -1,11 +1,13 @@
 model Student {
-    id          String   @id @default(uuid())
-    name        String
-    email       String   @unique
-    instituteId String
-    userId      String   @unique
-    createdAt   DateTime @default(now())
-    updatedAt   DateTime @updatedAt
+    id            String   @id @default(uuid())
+    name          String
+    email         String   @unique
+    contactNumber String?
+    gender        String?
+    instituteId   String
+    userId        String   @unique
+    createdAt     DateTime @default(now())
+    updatedAt     DateTime @updatedAt
 
     user      User      @relation(fields: [userId], references: [id])
     institute Institute @relation(fields: [instituteId], references: [id])

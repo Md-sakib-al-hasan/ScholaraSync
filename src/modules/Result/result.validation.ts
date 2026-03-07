@@ -14,6 +14,9 @@ const createResult = z.object({
         grade: z.string({
             required_error: "Grade is required",
         }),
+        year: z.number({
+            required_error: "Year is required",
+        }),
     }),
 });
 
@@ -23,6 +26,7 @@ const updateResult = z.object({
         courseId: z.string().optional(),
         marks: z.number().optional(),
         grade: z.string().optional(),
+        year: z.number().optional(),
     }),
 });
 

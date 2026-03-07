@@ -3,6 +3,8 @@ model Admin {
     name          String
     email         String   @unique
     contactNumber String?
+    designation   String?
+    gender        String?
     userId        String   @unique
     createdAt     DateTime @default(now())
     updatedAt     DateTime @updatedAt

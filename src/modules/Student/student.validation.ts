@@ -23,6 +23,8 @@ const updateStudent = z.object({
     body: z.object({
         name: z.string().optional(),
         email: z.string().email().optional(),
+        contactNumber: z.string().optional(),
+        gender: z.enum(["MALE", "FEMALE"]).optional(),
         instituteId: z.string().optional(),
     }),
 });

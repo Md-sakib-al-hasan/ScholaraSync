@@ -4,6 +4,7 @@ model Result {
     courseId  String
     marks     Float
     grade     String
+    year      Int
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
 

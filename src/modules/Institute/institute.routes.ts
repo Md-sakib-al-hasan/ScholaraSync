@@ -12,21 +12,21 @@ router.get("/:id", InstituteController.getSingleInstitute);
 
 router.post(
     "/",
-    auth(UserRole.SUPER_ADMIN, UserRole.ADMIN),
+    auth(UserRole.SUPER_ADMIN),
     validateRequest(InstituteValidation.createInstitute),
     InstituteController.createInstitute
 );
 
 router.patch(
     "/:id",
-    auth(UserRole.SUPER_ADMIN, UserRole.ADMIN),
+    auth(UserRole.SUPER_ADMIN),
     validateRequest(InstituteValidation.updateInstitute),
     InstituteController.updateInstitute
 );
 
 router.delete(
     "/:id",
-    auth(UserRole.SUPER_ADMIN, UserRole.ADMIN),
+    auth(UserRole.SUPER_ADMIN),
     InstituteController.deleteInstitute
 );
 

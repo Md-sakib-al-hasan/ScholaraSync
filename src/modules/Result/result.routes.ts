@@ -7,25 +7,25 @@ import { UserRole } from "@prisma/client";
 
 const router = express.Router();
 
-router.get("/", ResultController.getAllResults);
+router.get("/", auth(UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.TEACHER), ResultController.getAllResults);
 
 // Analytics
-router.get("/top-courses", ResultController.getTopCoursesPerYear);
-router.get("/top-students", ResultController.getTopRankingStudents);
-router.get("/institute/:instituteId", ResultController.getResultsByInstitute);
+router.get("/top-courses", auth(UserRole.SUPER_ADMIN, UserRole.ADMIN), ResultController.getTopCoursesPerYear);
+router.get("/top-students", auth(UserRole.SUPER_ADMIN, UserRole.ADMIN), ResultController.getTopRankingStudents);
+router.get("/institute/:instituteId", auth(UserRole.SUPER_ADMIN, UserRole.ADMIN), ResultController.getResultsByInstitute);
 
-router.get("/:id", ResultController.getSingleResult);
+router.get("/:id", auth(UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.TEACHER, UserRole.STUDENT), ResultController.getSingleResult);
 
 router.post(
     "/",
-    auth(UserRole.SUPER_ADMIN, UserRole.ADMIN),
+    auth(UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.TEACHER),
     validateRequest(ResultValidation.createResult),
     ResultController.createResult
 );
 
 router.patch(
     "/:id",
-    auth(UserRole.SUPER_ADMIN, UserRole.ADMIN),
+    auth(UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.TEACHER),
     validateRequest(ResultValidation.updateResult),
     ResultController.updateResult
 );

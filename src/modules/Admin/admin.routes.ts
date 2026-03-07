@@ -7,9 +7,9 @@ import { UserRole } from "@prisma/client";
 
 const router = express.Router();
 
-router.get("/", AdminController.getAllAdmins);
+router.get("/", auth(UserRole.SUPER_ADMIN), AdminController.getAllAdmins);
 
-router.get("/:id", AdminController.getSingleAdmin);
+router.get("/:id", auth(UserRole.SUPER_ADMIN), AdminController.getSingleAdmin);
 
 router.post(
     "/create-admin",

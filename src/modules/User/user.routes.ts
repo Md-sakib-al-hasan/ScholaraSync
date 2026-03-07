@@ -9,13 +9,13 @@ const router = express.Router();
 
 router.post(
   "/register",
-  validateRequest(UserValidation.createUser),
+  validateRequest(UserValidation.createUser), // Usually public or restricted depending on requirement, keep for now.
   UserController.createUser
 );
 
 router.post(
   "/create-admin",
-  auth(UserRole.SUPER_ADMIN, UserRole.ADMIN),
+  auth(UserRole.SUPER_ADMIN),
   validateRequest(UserValidation.createAdmin),
   UserController.createAdmin
 );
@@ -28,7 +28,7 @@ router.get(
 
 router.get(
   "/my-profile",
-  auth(UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.USER),
+  auth(UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.USER, UserRole.TEACHER, UserRole.STUDENT),
   UserController.myProfile
 );
 
@@ -40,7 +40,7 @@ router.get(
 
 router.patch(
   "/update-my-profile",
-  auth(UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.USER),
+  auth(UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.USER, UserRole.TEACHER, UserRole.STUDENT),
   UserController.updateMyProfile
 );
 
@@ -52,7 +52,7 @@ router.patch(
 
 router.patch(
   "/:id/role",
-  auth(UserRole.SUPER_ADMIN, UserRole.ADMIN),
+  auth(UserRole.SUPER_ADMIN),
   UserController.updateRole
 );
 

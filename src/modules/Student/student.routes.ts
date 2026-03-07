@@ -7,8 +7,8 @@ import { UserRole } from "@prisma/client";
 
 const router = express.Router();
 
-router.get("/", StudentController.getAllStudents);
-router.get("/:id", StudentController.getSingleStudent);
+router.get("/", auth(UserRole.SUPER_ADMIN, UserRole.ADMIN), StudentController.getAllStudents);
+router.get("/:id", auth(UserRole.SUPER_ADMIN, UserRole.ADMIN), StudentController.getSingleStudent);
 
 router.post(
     "/",

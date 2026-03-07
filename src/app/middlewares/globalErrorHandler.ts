@@ -23,6 +23,10 @@ const globalErrorHandler = (
       statusCode = StatusCodes.NOT_FOUND;
       message = (error.meta?.cause as string) || "Record not found";
       errorDetails = error.meta;
+    } else if (error.code === "P2003") {
+      statusCode = StatusCodes.CONFLICT;
+      message = "This record cannot be deleted because it is being used elsewhere.";
+      errorDetails = error.meta;
     }
   } else if (error instanceof AppError) {
     statusCode = error.statusCode;

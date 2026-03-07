@@ -129,13 +129,22 @@ const updateTeacher = async (id: string, data: Partial<Teacher>): Promise<Teache
 };
 
 const deleteTeacher = async (id: string): Promise<Teacher> => {
-    await prisma.teacher.findUniqueOrThrow({
+    const teacher = await prisma.teacher.findUniqueOrThrow({
         where: { id },
     });
 
-    const result = await prisma.teacher.delete({
-        where: { id },
+    const result = await prisma.$transaction(async (transactionClient) => {
+        const deletedTeacher = await transactionClient.teacher.delete({
+            where: { id },
+        });
+
+        await transactionClient.user.delete({
+            where: { id: teacher.userId },
+        });
+
+        return deletedTeacher;
     });
+
     return result;
 };
 

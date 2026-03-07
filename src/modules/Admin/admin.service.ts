@@ -129,13 +129,22 @@ const updateAdmin = async (id: string, data: Partial<Admin>): Promise<Admin> => 
 };
 
 const deleteAdmin = async (id: string): Promise<Admin> => {
-    await prisma.admin.findUniqueOrThrow({
+    const admin = await prisma.admin.findUniqueOrThrow({
         where: { id },
     });
 
-    const result = await prisma.admin.delete({
-        where: { id },
+    const result = await prisma.$transaction(async (transactionClient) => {
+        const deletedAdmin = await transactionClient.admin.delete({
+            where: { id },
+        });
+
+        await transactionClient.user.delete({
+            where: { id: admin.userId },
+        });
+
+        return deletedAdmin;
     });
+
     return result;
 };
 

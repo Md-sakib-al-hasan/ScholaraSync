@@ -1,9 +1,11 @@
 model Institute {
-    id        String   @id @default(uuid())
-    name      String
-    location  String
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+    id            String   @id @default(uuid())
+    name          String
+    email         String   @unique
+    contactNumber String?
+    location      String
+    createdAt     DateTime @default(now())
+    updatedAt     DateTime @updatedAt
 
     students Student[]
 

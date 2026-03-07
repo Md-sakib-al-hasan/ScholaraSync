@@ -39,13 +39,36 @@ npm install
 ### 3. Environment Configuration
 Create a `.env` file in the root directory and add the following:
 ```env
-DATABASE_URL="postgresql://user:password@localhost:5432/scholara_sync"
 PORT=5000
-JWT_SECRET="your_extremely_secret_key"
-JWT_EXPIRES_IN="1d"
-REFRESH_TOKEN_SECRET="your_refresh_token_secret"
-REFRESH_TOKEN_EXPIRES_IN="365d"
-NODE_ENV="development"
+NODE_ENV=development
+DATABASE_URL="postgresql://postgres:password@localhost:5437/scholara_sync?schema=public"
+
+# JWT Secrets
+JWT_ACCESS_SECRET="your_access_secret"
+JWT_REFRESH_SECRET="your_refresh_secret"
+JWT_ACCESS_SECRET_EXPIRESIN="1d"
+JWT_REFRESH_SECRET_EXPIRESIN="30d"
+
+# Password Reset
+RESET_PASSWORD_TOKEN="your_reset_token_secret"
+RESET_PASSWORD_TOKEN_EXPIRESIN="1h"
+RESET_PASSWORD_LINK="http://localhost:3000/reset-password"
+
+# Bcrypt
+SALT_ROUND=12
+
+# Email Settings
+EMAIL="your_email@example.com"
+APP_PASSWORD="your_app_password"
+
+# Backend URL
+BACKEND_URL="http://localhost:5000"
+
+# Super Admin Credentials
+SUPER_ADMIN_NAME="Super Admin"
+SUPER_ADMIN_EMAIL="superadmin@gmail.com"
+SUPER_ADMIN_PASSWORD="admin123"
+
 ```
 
 ### 4. Database Setup & Seeding
@@ -60,8 +83,6 @@ npx prisma generate
 # Seed 0.4 million records (Institutes, courses, students, results)
 npx prisma db seed
 
-# (Optional) Seed specific test "Golden Records" for verification
-npx tsx prisma/test-data.ts
 ```
 
 ### 5. Start the Server

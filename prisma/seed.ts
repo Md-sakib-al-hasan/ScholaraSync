@@ -30,7 +30,7 @@ const generateCourses = (count: number, startIdx: number) => {
         name: `${subjects[idx % subjects.length]} Masterclass ${idx % 100 + 1}`,
         code: `${subjects[idx % subjects.length]}-${startIdx + idx + 50000}-${randomUUID().slice(0, 4)}`,
         credits: Math.floor(Math.random() * 3) + 2,
-        year: 2020 + (idx % 6), // 2020 to 2025
+        year: 2020 + (idx % 6),
     }));
 };
 
@@ -55,13 +55,9 @@ const generateStudentAndUsers = async (count: number, startIdx: number, institut
     return { userBatch, studentBatch };
 };
 
-/**
- * STRATEGY: Create "Hot" courses.
- * Some courses will get hundreds of results, while others get zero or one.
- * This makes "Top Courses" distinguishable in the UI.
- */
+
 const generateResults = (count: number, studentIds: string[], courseIds: string[]) => {
-    // Pick 10 courses for each year to be "Hot"
+
     const hotCoursePool = courseIds.slice(0, 60); // First 60 courses (spread across years)
 
     return Array.from({ length: count }).map((_, idx) => {

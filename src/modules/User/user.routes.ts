@@ -18,6 +18,7 @@ router.post(
 router.get(
   "/",
   auth(UserRole.SUPER_ADMIN, UserRole.ADMIN),
+  validateRequest(UserValidation.getAllUserQuery),
   UserController.getAllUserFromDB
 );
 

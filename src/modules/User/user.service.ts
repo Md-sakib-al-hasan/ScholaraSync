@@ -31,7 +31,7 @@ const createUser = async (req: Request): Promise<TSafeUser> => {
   if (existingUser) {
     throw new AppError(
       StatusCodes.CONFLICT,
-      "Email already exists. Please use another email."
+      "Identity conflict: This email address is already registered in our system."
     );
   }
 
@@ -42,8 +42,6 @@ const createUser = async (req: Request): Promise<TSafeUser> => {
 
   return createdUserData;
 };
-
-
 
 const getAllUserFromDB = async (params: any, options: any) => {
   const { page, limit, skip } = paginationHelper.calculatePagination(options);
@@ -92,6 +90,7 @@ const getAllUserFromDB = async (params: any, options: any) => {
   const total = await prisma.user.count({
     where: whereConditions,
   });
+
   return {
     meta: {
       page,
@@ -111,7 +110,7 @@ const getSingleUserFromDB = async (id: string) => {
   });
 
   if (!userData) {
-    throw new AppError(StatusCodes.NOT_FOUND, "User not found");
+    throw new AppError(StatusCodes.NOT_FOUND, "Resource not found: User ID does not exist.");
   }
 
   return userData;
@@ -127,7 +126,7 @@ const myProfile = async (user: TAuthUser) => {
   });
 
   if (!profile) {
-    throw new AppError(StatusCodes.NOT_FOUND, "Active user not found");
+    throw new AppError(StatusCodes.NOT_FOUND, "Active profile not found for the current identity.");
   }
 
   return profile;
@@ -152,8 +151,6 @@ const changeProfileStatus = async (id: string, data: { status: UserStatus }) => 
 
   return updateUserStatus;
 };
-
-
 
 const updateMyProfile = async (user: TAuthUser, req: Request) => {
   const userInfo = await prisma.user.findUniqueOrThrow({

@@ -43,7 +43,17 @@ const createAdmin = z.object({
   }),
 });
 
+const getAllUserQuery = z.object({
+  query: z.object({
+    searchTerm: z.string().optional(),
+    role: UserRoleEnum.optional(),
+    status: UserStatusEnum.optional(),
+    gender: GenderEnum.optional(),
+  }),
+});
+
 export const UserValidation = {
   createUser,
   createAdmin,
+  getAllUserQuery,
 };

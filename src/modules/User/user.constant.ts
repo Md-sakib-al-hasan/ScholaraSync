@@ -4,6 +4,7 @@ export const userFilterableFields: string[] = [
   "email",
   "role",
   "status",
+  "gender",
   "searchTerm",
 ];
 

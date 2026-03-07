@@ -23,5 +23,10 @@ export default {
     email: process.env.EMAIL,
     app_password: process.env.APP_PASSWORD
   },
-  CLIENT_URL: process.env.CLIENT_URL || "http://localhost:3000"
+  CLIENT_URL: process.env.CLIENT_URL || "http://localhost:3000",
+  super_admin: {
+    name: process.env.SUPER_ADMIN_NAME,
+    email: process.env.SUPER_ADMIN_EMAIL,
+    password: process.env.SUPER_ADMIN_PASSWORD,
+  }
 };

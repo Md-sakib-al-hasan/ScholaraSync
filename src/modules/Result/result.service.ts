@@ -151,56 +151,81 @@ const getResultsByInstitute = async (instituteId: string) => {
 
 
 const getTopCoursesPerYear = async () => {
-    const result = await prisma.course.findMany({
-        include: {
-            _count: {
-                select: { results: true },
-            },
+    // 1. Group results by year and courseId to find result counts
+    const aggregations = await prisma.result.groupBy({
+        by: ["year", "courseId"],
+        _count: {
+            _all: true,
         },
         orderBy: {
-            results: { _count: "desc" },
+            year: "desc",
         },
     });
 
-    const groupedByYear: any = {};
-    result.forEach((course) => {
-        if (course.year === null) return;
-
-        if (!groupedByYear[course.year]) {
-            groupedByYear[course.year] = course;
-        } else if (course._count.results > groupedByYear[course.year]._count.results) {
-            groupedByYear[course.year] = course;
+    // 2. Find the top course for each year
+    const topPerYear: Record<number, { courseId: string; count: number }> = {};
+    aggregations.forEach((agg) => {
+        if (!topPerYear[agg.year] || agg._count._all > topPerYear[agg.year].count) {
+            topPerYear[agg.year] = {
+                courseId: agg.courseId,
+                count: agg._count._all,
+            };
         }
     });
 
-    return Object.values(groupedByYear);
+    // 3. Fetch course details for the winners
+    const winners = await Promise.all(
+        Object.entries(topPerYear).map(async ([year, data]) => {
+            const course = await prisma.course.findUnique({
+                where: { id: data.courseId },
+            });
+            return {
+                ...course,
+                _count: { results: data.count },
+            };
+        })
+    );
+
+    return winners;
 };
 
 
 const getTopRankingStudents = async (limit: number = 10) => {
-    const result = await prisma.student.findMany({
-        include: {
-            results: {
-                orderBy: { marks: "desc" },
-            },
-            institute: true,
+    // 1. Efficiently aggregate average marks per student in DB
+    const aggregations = await prisma.result.groupBy({
+        by: ["studentId"],
+        _avg: {
+            marks: true,
         },
         orderBy: {
-            results: { _count: "desc" },
+            _avg: {
+                marks: "desc",
+            },
         },
         take: limit,
     });
 
-    const rankedStudents = result.map((student) => {
-        const totalMarks = student.results.reduce((acc, curr) => acc + curr.marks, 0);
-        const avgMarks = student.results.length > 0 ? totalMarks / student.results.length : 0;
-        return {
-            ...student,
-            avgMarks,
-        };
-    });
+    // 2. Fetch full student and institute details for the top ranked students
+    const rankedStudents = await Promise.all(
+        aggregations.map(async (agg) => {
+            const student = await prisma.student.findUnique({
+                where: { id: agg.studentId },
+                include: {
+                    institute: true,
+                    results: {
+                        orderBy: { marks: "desc" },
+                        take: 5, // Just for preview
+                    },
+                },
+            });
+            return {
+                ...student,
+                avgMarks: agg._avg.marks || 0,
+            };
+        })
+    );
 
-    return rankedStudents.sort((a, b) => b.avgMarks - a.avgMarks);
+    return rankedStudents;
 };
 
 export const ResultService = {

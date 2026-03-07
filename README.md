@@ -1,141 +1,125 @@
-# Eventlyze – Your Non-Stop Event Planning Platform
+# ScholaraSync – High-Performance Academic Management System
 
-A robust and scalable backend API for **Eventlyze - Event Planner & Participation System**, a secure event management platform enabling user authentication, event creation (public/private, free/paid), participant management, payment processing, reviews, and admin moderation. Designed with RESTful principles for modularity, performance, and scalability.
+ScholaraSync is a robust and scalable backend API designed for managing academic data at scale. It features secure JWT-based authentication, comprehensive CRUD operations for institutes, students, courses, and results, and advanced analytics powered by optimized database queries.
 
-**Live Link** ➡️ [https://eventlyze.vercel.app](https://eventlyze.vercel.app)
+## 🚀 Key Features
 
-**Server Link** ➡️ [https://eventlyze-server.vercel.app](https://eventlyze-server.vercel.app)
+- **Advanced Authentication**: JWT-based login, registration, and password management with role-based access control (RBAC).
+- **Scalable Database Design**: Optimized PostgreSQL schema with indexes on high-traffic fields.
+- **Large-Scale Data Support**: Seeding scripts for 0.4 million records (0.1M per table) to demonstrate real-world performance.
+- **Optimized Analytics**: Complex aggregations for "Top Courses per Year" and "Top Ranking Students" implemented at the database level.
+- **Pagination & Filtering**: Efficient data retrieval using server-side pagination and type-safe filtering.
 
-**Client Repository** ➡️ [https://github.com/rockyhaque/eventlyze-client](https://github.com/rockyhaque/eventlyze-client)
+---
 
+## 🛠 Tech Stack
 
-## `Code Storm` Team  Members
+- **Framework**: Node.js + Express.js
+- **Database**: PostgreSQL
+- **ORM**: Prisma
+- **Authentication**: JsonWebToken (JWT) + Bcrypt
+- **Validation**: Zod
+- **Language**: TypeScript
 
-| 💼 Name              | 🆔 Student ID   | 📧 Email                                     |
-|----------------------|----------------|----------------------------------------------|
-| Md Rashed Ali        | `WEB8 - 3007`  | [tutorial.rashed@gmail.com](mailto:tutorial.rashed@gmail.com) |
-| OMAR FARUK           | `WEB9 - 2616`  | [faruk2059@gmail.com](mailto:faruk2059@gmail.com) |
-| Rasibul Islam        | `WEB8 - 1136`  | [rasibul179@gmail.com](mailto:rasibul179@gmail.com) |
-| Md Nahiduzzaman      | `WEB9 - 4276`  | [nahiduzzaman964@gmail.com](mailto:nahiduzzaman964@gmail.com) |
-| Md Sakib Al Hasan    | `WEB4 - 2247`  | [mdsakibalhasanprogrammer1@gmail.com](mailto:mdsakibalhasanprogrammer1@gmail.com) |
-| MD Sohel Rana        | `WEB8 - 2867`  | [ranaot56@gmail.com](mailto:ranaot56@gmail.com) |
-| Rakibul Haq Roky     | `WEB8 - 3916`  | [rockyhaque71@gmail.com](mailto:rockyhaque71@gmail.com) |                     |
+---
 
-🛠 **Tech Stack**
+## 📦 Project Setup
 
-- **Node.js + Express** – Backend Framework
-- **PostgreSQL** – Relational Database
-- **Prisma ORM** – Database Modeling & Querying
-- **JWT** – Secure Authentication
-- **SSLCommerz** – Payment Gateway Integration
-- **RESTful API** – Endpoint Management
+### 1. Clone the Repository
+```bash
+git clone <repository-link>
+cd ScholaraSync
+```
 
-📦 **Features**
+### 2. Install Dependencies
+```bash
+npm install
+```
 
-- **User Authentication and Profile Management**:
+### 3. Environment Configuration
+Create a `.env` file in the root directory and add the following:
+```env
+DATABASE_URL="postgresql://user:password@localhost:5432/scholara_sync"
+PORT=5000
+JWT_SECRET="your_extremely_secret_key"
+JWT_EXPIRES_IN="1d"
+REFRESH_TOKEN_SECRET="your_refresh_token_secret"
+REFRESH_TOKEN_EXPIRES_IN="365d"
+NODE_ENV="development"
+```
 
-  - Secure user registration and login with JWT-based authentication, ensuring protected access to platform features.
-  - Profile management allowing users to update personal details, manage notification preferences, and view participation history.
-  - Password hashing and secure session handling to maintain data privacy and security.
+### 4. Database Setup & Seeding
+Ensure PostgreSQL is running, then execute:
+```bash
+# Apply migrations
+npx prisma migrate dev
 
-- **Role-Based Access Control**:
+# Generate Prisma Client
+npx prisma generate
 
-  - Distinct roles for Admin and User, enforcing granular permissions.
-  - Admins have full access to monitor and moderate events, users, and content.
-  - Users can perform actions limited to their own events, participation, and reviews.
+# Seed 0.4 million records (Institutes, courses, students, results)
+npx prisma db seed
 
-- **Event CRUD Operations**:
+# (Optional) Seed specific test "Golden Records" for verification
+npx tsx prisma/test-data.ts
+```
 
-  - Create events with customizable attributes: title, date/time, venue/link, description, visibility (public/private), fee (free/paid), and format (online/offline).
-  - Edit existing events to update details or adjust visibility and pricing.
-  - Delete events with cascading removal of associated participant data and reviews.
-  - Real-time synchronization of event data across the platform for consistent user experience.
+### 5. Start the Server
+```bash
+npm run dev
+```
+The server will be available at `http://localhost:5000`.
 
-- **Participant Workflows**:
+---
 
-  - **Join**: Instant joining for free public events with automatic acceptance.
-  - **Request**: Request-to-join functionality for private events, with pending status until host approval.
-  - **Approve/Reject**: Hosts can approve or reject participant requests, with notifications sent to users.
-  - **Ban**: Hosts can ban attendees to enforce community standards, preventing future participation in their events.
-  - **Invite**: Hosts can send direct invitations to registered users, with a streamlined "Pay & Accept" flow for paid events.
-  - Comprehensive participant management interface for hosts to view and manage attendee statuses.
+## 🔐 Authentication Best Practices
 
-- **Payment Processing with Status Tracking**:
+ScholaraSync implements several security best practices for JWT:
 
-  - Integration with SSLCommerz for secure payment collection on paid events.
-  - Real-time payment status updates (pending, completed, failed) for both hosts and attendees.
-  - Automated pending request creation post-payment, awaiting host approval for event access.
-  - Refund handling for declined invitations or canceled events, ensuring transparency.
+1. **Short-Lived Access Tokens**: Prevents long-term abuse if a token is intercepted.
+2. **Refresh Tokens**: Used to obtain new access tokens without re-authenticating, stored securely.
+3. **Password Hashing**: Salted hashing using `bcryptjs` (intensity: 12) for industry-standard protection.
+4. **Zod Validation**: Strict schema validation for all auth payloads.
+5. **RBAC**: Middleware-based role verification for sensitive routes.
 
-- **Post-Event Review and Rating System**:
+---
 
-  - Attendees can submit ratings and reviews post-event, visible on event details pages.
-  - Review editing and deletion within a defined post-event period to ensure fairness.
-  - Aggregated ratings displayed to help users assess event quality.
+## 📊 Performance & Indexing
 
-- **Admin APIs for Site-Wide Moderation**:
+The project demonstrates significant performance improvements using database indexing.
 
-  - Monitor all events, users, and content to ensure compliance with platform policies.
-  - Delete inappropriate events or user accounts with audit logging for transparency.
-  - Access to detailed activity reports for proactive community management.
+### Indexing Strategy
+- **`@@index([year])`** on Results and Courses for fast analytics.
+- **`@@index([instituteId])`** on Students and Results for organizational reports.
+- **`@unique`** on emails and codes for O(1) lookups.
 
-- **Optional Notification System**:
-  - Real-time notifications for invitation receipts, request approvals, payment confirmations, and event updates.
-  - Configurable notification preferences (email, in-app) for users to control their experience.
-  - Batch notifications for hosts to communicate with multiple participants efficiently.
+### Before vs. After Optimization
+- **Top Ranking Students**: Fetching 100k students and calculating averages in JS would take several seconds and high memory. Using `groupBy` and `_avg` in PostgreSQL reduces this to milliseconds.
+- **Top Courses per Year**: Manual JS grouping of 100k records is inefficient. SQL-level aggregation ensures sub-second response times even under load.
 
-📁 **Project Setup**
+---
 
-1. **Clone the Repository**
+## 📡 API Endpoints
 
-   ```bash
-   git clone https://github.com/rockyhaque/eventlyze-server.git
-   cd eventlyze-server
-   ```
+### Auth & Users
+- `POST /api/v1/user/register` - Create a student account
+- `POST /api/v1/auth/login` - Authenticate and get tokens
+- `GET /api/v1/user/my-profile` - Get logged-in user details
 
-2. **Install Dependencies**
+### Analytics
+- `GET /api/v1/results/top-courses-per-year` - Get lead courses grouped by year
+- `GET /api/v1/results/top-ranking-students` - Get the leaderboard based on average marks
+- `GET /api/v1/results/institute/:instituteId` - Get all results for a specific institute
 
-   ```bash
-   npm install
-   ```
+### CRUD (Example: Courses)
+- `GET /api/v1/courses` - Fetch all courses (paginated)
+- `POST /api/v1/courses` - Add a new course
+- `PATCH /api/v1/courses/:id` - Update course details
+- `DELETE /api/v1/courses/:id` - Delete a course
 
-3. **Configure Environment**  
-   Create a `.env` file in the root directory. Refer to `.env.example` for guidance:
+---
 
-   ```
-   DATABASE_URL="postgresql://username:password@localhost:5432/event_planner"
-   PORT=5000
-   JWT_SECRET="your_jwt_secret_key"
-   PAYMENT_GATEWAY_API_KEY="your_payment_gateway_api_key"
-   PAYMENT_GATEWAY_SECRET="your_payment_gateway_secret"
-   NODE_ENV="development"
-   ```
+## 👥 Contributors
+- **Md Sakib Al Hasan** - Lead Developer
 
-4. **Run Prisma Migrations**  
-   Initialize the database schema (ensure PostgreSQL is running locally):
-
-   ```bash
-   npx prisma migrate dev --name init
-   npx prisma generate
-   ```
-
-5. **Start the Server**
-   ```bash
-   npm run dev
-   ```
-   The server will run at `http://localhost:5000`.
-
-  <br>
-
-📋 **Additional Notes**
-
-- **Database**: Ensure PostgreSQL is installed and running locally. Create a database named `event_planner` and update the `DATABASE_URL` in `.env` with your credentials.
-
-- **Testing**: Use the provided admin credentials for testing:
-  - **Email**: admin@eventplanner.com
-  - **Password**: Admin123!
-- **Deployment**: Deployed on Vercel. Configure environment variables in the hosting platform’s dashboard.
-
-📬 **Contact**  
-For issues or inquiries, reach out to [Team Eventlyze](mailto:rockyhaque71@gmail.com). Thank you 💜
-# ScholaraSync
+Developer Contact: [mdsakibalhasanprogrammer1@gmail.com](mailto:mdsakibalhasanprogrammer1@gmail.com)

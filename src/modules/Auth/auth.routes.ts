@@ -34,7 +34,6 @@ router.post(
 
 router.post(
   "/reset-password",
-  auth(UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.USER),
   validateRequest(AuthValidation.resetPasswordValidationSchema),
   AuthController.resetPassword
 );

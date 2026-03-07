@@ -189,7 +189,7 @@ const resetPassword = async (
   });
   const isValidToken = jwtHelpers.verifyToken(
     token,
-    config.jwt.access_secret as Secret
+    config.jwt.reset_pass_secret as Secret
   );
 
   if (!isValidToken) {

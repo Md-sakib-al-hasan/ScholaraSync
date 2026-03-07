@@ -43,38 +43,7 @@ const createUser = async (req: Request): Promise<TSafeUser> => {
   return createdUserData;
 };
 
-const createAdmin = async (req: Request): Promise<TSafeUser> => {
-  const hashedPassword: string = await bcrypt.hash(req.body.password, 12);
-  const userData = {
-    email: req.body.email,
-    password: hashedPassword,
-    role: UserRole.ADMIN,
-    name: req.body.name,
-    photo: req.body.photo,
-    contactNumber: req.body.contactNumber,
-    gender: req.body.gender,
-  };
 
-  const existingAdmin = await prisma.user.findUnique({
-    where: {
-      email: userData.email,
-    },
-  });
-
-  if (existingAdmin) {
-    throw new AppError(
-      StatusCodes.CONFLICT,
-      "Email already exists. Please use another email."
-    );
-  }
-
-  const createdAdminData = await prisma.user.create({
-    data: userData,
-    select: safeUserSelect,
-  });
-
-  return createdAdminData;
-};
 
 const getAllUserFromDB = async (params: any, options: any) => {
   const { page, limit, skip } = paginationHelper.calculatePagination(options);
@@ -184,25 +153,7 @@ const changeProfileStatus = async (id: string, data: { status: UserStatus }) => 
   return updateUserStatus;
 };
 
-const updateRole = async (id: string, data: { role: UserRole }) => {
-  await prisma.user.findUniqueOrThrow({
-    where: {
-      id,
-    },
-  });
 
-  const updatedUser = await prisma.user.update({
-    where: {
-      id,
-    },
-    data: {
-      role: data.role
-    },
-    select: safeUserSelect,
-  });
-
-  return updatedUser;
-};
 
 const updateMyProfile = async (user: TAuthUser, req: Request) => {
   const userInfo = await prisma.user.findUniqueOrThrow({
@@ -225,11 +176,9 @@ const updateMyProfile = async (user: TAuthUser, req: Request) => {
 
 export const UserService = {
   createUser,
-  createAdmin,
   getAllUserFromDB,
   getSingleUserFromDB,
   myProfile,
   changeProfileStatus,
-  updateRole,
   updateMyProfile,
 };

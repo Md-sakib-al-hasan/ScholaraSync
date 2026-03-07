@@ -13,12 +13,7 @@ router.post(
   UserController.createUser
 );
 
-router.post(
-  "/create-admin",
-  auth(UserRole.SUPER_ADMIN),
-  validateRequest(UserValidation.createAdmin),
-  UserController.createAdmin
-);
+
 
 router.get(
   "/",
@@ -50,10 +45,6 @@ router.patch(
   UserController.changeProfileStatus
 );
 
-router.patch(
-  "/:id/role",
-  auth(UserRole.SUPER_ADMIN),
-  UserController.updateRole
-);
+
 
 export const UserRoutes = router;

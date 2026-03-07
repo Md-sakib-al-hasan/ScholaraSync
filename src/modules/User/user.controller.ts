@@ -17,15 +17,6 @@ const createUser = catchAsync(async (req, res) => {
   });
 });
 
-const createAdmin = catchAsync(async (req, res) => {
-  const result = await UserService.createAdmin(req);
-  sendResponse(res, {
-    statusCode: StatusCodes.OK,
-    success: true,
-    message: "Admin Created Successfully!",
-    data: result,
-  });
-});
 
 const getAllUserFromDB = catchAsync(async (req: Request, res: Response) => {
   const filters = pick(req.query, userFilterableFields);
@@ -82,17 +73,7 @@ const changeProfileStatus = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
-const updateRole = catchAsync(async (req: Request, res: Response) => {
-  const { id } = req.params;
-  const result = await UserService.updateRole(id, req.body);
 
-  sendResponse(res, {
-    statusCode: StatusCodes.OK,
-    success: true,
-    message: "Role is updated successfully",
-    data: result,
-  });
-});
 
 const updateMyProfile = catchAsync(
   async (req: Request, res: Response) => {
@@ -111,11 +92,11 @@ const updateMyProfile = catchAsync(
 
 export const UserController = {
   createUser,
-  createAdmin,
+
   getAllUserFromDB,
   getSingleUserFromDB,
   myProfile,
   changeProfileStatus,
-  updateRole,
+
   updateMyProfile,
 };

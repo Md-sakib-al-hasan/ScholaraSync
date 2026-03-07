@@ -1,0 +1,11 @@
+model Course {
+    id        String   @id @default(uuid())
+    name      String
+    year      Int
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    results Result[]
+
+    @@map("courses")
+}

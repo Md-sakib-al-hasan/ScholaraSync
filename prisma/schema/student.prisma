@@ -1,0 +1,13 @@
+model Student {
+    id          String   @id @default(uuid())
+    name        String
+    email       String   @unique
+    instituteId String
+    createdAt   DateTime @default(now())
+    updatedAt   DateTime @updatedAt
+
+    institute Institute @relation(fields: [instituteId], references: [id])
+    results   Result[]
+
+    @@map("students")
+}

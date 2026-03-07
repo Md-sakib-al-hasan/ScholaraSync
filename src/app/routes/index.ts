@@ -5,6 +5,7 @@ import { StudentRoutes } from "../../modules/Student/student.routes";
 import { AdminRoutes } from "../../modules/Admin/admin.routes";
 import { TeacherRoutes } from "../../modules/Teacher/teacher.routes";
 import { ResultRoutes } from "../../modules/Result/result.routes";
+import { InstituteRoutes } from "../../modules/Institute/institute.routes";
 
 
 const router = express.Router();
@@ -33,6 +34,10 @@ const moduleRoutes: { path: string; route: any }[] = [
     {
         path: '/results',
         route: ResultRoutes
+    },
+    {
+        path: '/institutes',
+        route: InstituteRoutes
     }
 
 ];

@@ -20,7 +20,7 @@ RUN npx prisma generate --schema prisma/schema
 RUN npm run build
 
 # Expose the port
-EXPOSE 5000
+EXPOSE 3520
 
 # Start the application
 CMD ["npm", "run", "dev"]

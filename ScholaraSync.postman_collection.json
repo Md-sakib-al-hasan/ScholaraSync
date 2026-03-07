@@ -183,38 +183,6 @@
                     }
                 },
                 {
-                    "name": "Create Admin (User)",
-                    "request": {
-                        "method": "POST",
-                        "header": [
-                            {
-                                "key": "Authorization",
-                                "value": "{{accessToken}}",
-                                "type": "text"
-                            }
-                        ],
-                        "body": {
-                            "mode": "raw",
-                            "raw": "{\n    \"email\": \"admin@gmail.com\",\n    \"password\": \"admin123\",\n    \"name\": \"Admin User\",\n    \"contactNumber\": \"01711111111\"\n}",
-                            "options": {
-                                "raw": {
-                                    "language": "json"
-                                }
-                            }
-                        },
-                        "url": {
-                            "raw": "{{baseUrl}}/user/create-admin",
-                            "host": [
-                                "{{baseUrl}}"
-                            ],
-                            "path": [
-                                "user",
-                                "create-admin"
-                            ]
-                        }
-                    }
-                },
-                {
                     "name": "Get All Users",
                     "request": {
                         "method": "GET",
@@ -349,45 +317,6 @@
                                 "user",
                                 ":id",
                                 "status"
-                            ],
-                            "variable": [
-                                {
-                                    "key": "id",
-                                    "value": ""
-                                }
-                            ]
-                        }
-                    }
-                },
-                {
-                    "name": "Update User Role",
-                    "request": {
-                        "method": "PATCH",
-                        "header": [
-                            {
-                                "key": "Authorization",
-                                "value": "{{accessToken}}",
-                                "type": "text"
-                            }
-                        ],
-                        "body": {
-                            "mode": "raw",
-                            "raw": "{\n    \"role\": \"ADMIN\"\n}",
-                            "options": {
-                                "raw": {
-                                    "language": "json"
-                                }
-                            }
-                        },
-                        "url": {
-                            "raw": "{{baseUrl}}/user/:id/role",
-                            "host": [
-                                "{{baseUrl}}"
-                            ],
-                            "path": [
-                                "user",
-                                ":id",
-                                "role"
                             ],
                             "variable": [
                                 {
@@ -1398,7 +1327,7 @@
         },
         {
             "key": "accessToken",
-            "value": "bearer_token_here"
+            "value": "token_here"
         },
         {
             "key": "resetToken",

@@ -194,12 +194,43 @@
                             }
                         ],
                         "url": {
-                            "raw": "{{baseUrl}}/user/",
+                            "raw": "{{baseUrl}}/user/?searchTerm=&page=1&limit=10&sortBy=createdAt&sortOrder=desc&role=&status=",
                             "host": [
                                 "{{baseUrl}}"
                             ],
                             "path": [
-                                "user"
+                                "user",
+                                ""
+                            ],
+                            "query": [
+                                {
+                                    "key": "searchTerm",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                },
+                                {
+                                    "key": "sortBy",
+                                    "value": "createdAt"
+                                },
+                                {
+                                    "key": "sortOrder",
+                                    "value": "desc"
+                                },
+                                {
+                                    "key": "role",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "status",
+                                    "value": ""
+                                }
                             ]
                         }
                     }
@@ -344,12 +375,46 @@
                             }
                         ],
                         "url": {
-                            "raw": "{{baseUrl}}/admins",
+                            "raw": "{{baseUrl}}/admins?searchTerm=&page=1&limit=10&sortBy=createdAt&sortOrder=desc&email=&contactNumber=&gender=",
                             "host": [
                                 "{{baseUrl}}"
                             ],
                             "path": [
                                 "admins"
+                            ],
+                            "query": [
+                                {
+                                    "key": "searchTerm",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                },
+                                {
+                                    "key": "sortBy",
+                                    "value": "createdAt"
+                                },
+                                {
+                                    "key": "sortOrder",
+                                    "value": "desc"
+                                },
+                                {
+                                    "key": "email",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "contactNumber",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "gender",
+                                    "value": ""
+                                }
                             ]
                         }
                     }
@@ -499,12 +564,50 @@
                             }
                         ],
                         "url": {
-                            "raw": "{{baseUrl}}/teachers",
+                            "raw": "{{baseUrl}}/teachers?searchTerm=&page=1&limit=10&sortBy=createdAt&sortOrder=desc&email=&contactNumber=&gender=&designation=",
                             "host": [
                                 "{{baseUrl}}"
                             ],
                             "path": [
                                 "teachers"
+                            ],
+                            "query": [
+                                {
+                                    "key": "searchTerm",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                },
+                                {
+                                    "key": "sortBy",
+                                    "value": "createdAt"
+                                },
+                                {
+                                    "key": "sortOrder",
+                                    "value": "desc"
+                                },
+                                {
+                                    "key": "email",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "contactNumber",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "gender",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "designation",
+                                    "value": ""
+                                }
                             ]
                         }
                     }
@@ -654,12 +757,50 @@
                             }
                         ],
                         "url": {
-                            "raw": "{{baseUrl}}/students",
+                            "raw": "{{baseUrl}}/students?searchTerm=&page=1&limit=10&sortBy=createdAt&sortOrder=desc&email=&contactNumber=&gender=&instituteId=",
                             "host": [
                                 "{{baseUrl}}"
                             ],
                             "path": [
                                 "students"
+                            ],
+                            "query": [
+                                {
+                                    "key": "searchTerm",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                },
+                                {
+                                    "key": "sortBy",
+                                    "value": "createdAt"
+                                },
+                                {
+                                    "key": "sortOrder",
+                                    "value": "desc"
+                                },
+                                {
+                                    "key": "email",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "contactNumber",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "gender",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "instituteId",
+                                    "value": ""
+                                }
                             ]
                         }
                     }
@@ -802,12 +943,42 @@
                         "method": "GET",
                         "header": [],
                         "url": {
-                            "raw": "{{baseUrl}}/institutes",
+                            "raw": "{{baseUrl}}/institutes?searchTerm=&page=1&limit=10&sortBy=createdAt&sortOrder=desc&location=&email=",
                             "host": [
                                 "{{baseUrl}}"
                             ],
                             "path": [
                                 "institutes"
+                            ],
+                            "query": [
+                                {
+                                    "key": "searchTerm",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                },
+                                {
+                                    "key": "sortBy",
+                                    "value": "createdAt"
+                                },
+                                {
+                                    "key": "sortOrder",
+                                    "value": "desc"
+                                },
+                                {
+                                    "key": "location",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "email",
+                                    "value": ""
+                                }
                             ]
                         }
                     }
@@ -950,12 +1121,46 @@
                             }
                         ],
                         "url": {
-                            "raw": "{{baseUrl}}/courses",
+                            "raw": "{{baseUrl}}/courses?searchTerm=&page=1&limit=10&sortBy=createdAt&sortOrder=desc&code=&credits=&year=",
                             "host": [
                                 "{{baseUrl}}"
                             ],
                             "path": [
                                 "courses"
+                            ],
+                            "query": [
+                                {
+                                    "key": "searchTerm",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                },
+                                {
+                                    "key": "sortBy",
+                                    "value": "createdAt"
+                                },
+                                {
+                                    "key": "sortOrder",
+                                    "value": "desc"
+                                },
+                                {
+                                    "key": "code",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "credits",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "year",
+                                    "value": ""
+                                }
                             ]
                         }
                     }
@@ -1104,12 +1309,50 @@
                             }
                         ],
                         "url": {
-                            "raw": "{{baseUrl}}/results",
+                            "raw": "{{baseUrl}}/results?searchTerm=&page=1&limit=10&sortBy=createdAt&sortOrder=desc&studentId=&courseId=&grade=&year=",
                             "host": [
                                 "{{baseUrl}}"
                             ],
                             "path": [
                                 "results"
+                            ],
+                            "query": [
+                                {
+                                    "key": "searchTerm",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                },
+                                {
+                                    "key": "sortBy",
+                                    "value": "createdAt"
+                                },
+                                {
+                                    "key": "sortOrder",
+                                    "value": "desc"
+                                },
+                                {
+                                    "key": "studentId",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "courseId",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "grade",
+                                    "value": ""
+                                },
+                                {
+                                    "key": "year",
+                                    "value": ""
+                                }
                             ]
                         }
                     }

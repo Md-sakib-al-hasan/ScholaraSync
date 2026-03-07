@@ -24,7 +24,7 @@ const loginUser = catchAsync(async (req, res) => {
 });
 
 const refreshToken = catchAsync(async (req, res) => {
-  const { refreshToken } = req.cookies;
+  const { refreshToken } = req.cookies.refreshToken ? req.cookies : req.body;
   const result = await AuthService.refreshToken(refreshToken);
 
   sendResponse(res, {

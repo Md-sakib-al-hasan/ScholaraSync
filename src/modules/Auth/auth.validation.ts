@@ -12,11 +12,14 @@ const loginValidationSchema = z.object({
 });
 
 const refreshTokenValidationSchema = z.object({
-    cookies: z.object({
-        refreshToken: z.string({
-            required_error: "Refresh token is required",
-        }),
+    body: z.object({
+        refreshToken: z.string().optional(),
     }),
+    cookies: z.object({
+        refreshToken: z.string().optional(),
+    }),
+}).refine((data) => data.body.refreshToken || data.cookies.refreshToken, {
+    message: "Refresh token is required",
 });
 
 const changePasswordValidationSchema = z.object({

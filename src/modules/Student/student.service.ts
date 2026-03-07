@@ -7,6 +7,16 @@ import bcrypt from "bcryptjs";
 const createStudent = async (data: any): Promise<Student> => {
     const { password, ...studentData } = data;
 
+    const isEmailExists = await prisma.user.findUnique({
+        where: {
+            email: studentData.email,
+        },
+    });
+
+    if (isEmailExists) {
+        throw new Error("Email already exists!");
+    }
+
     const hashedPassword = await bcrypt.hash(password, 12);
 
     const result = await prisma.$transaction(async (transactionClient) => {

@@ -15,7 +15,7 @@ const createStudent = z.object({
         gender: z.enum(["MALE", "FEMALE"]).optional(),
         instituteId: z.string({
             required_error: "Institute ID is required",
-        }),
+        }).uuid("Invalid Institute ID format"),
     }),
 });
 
@@ -25,7 +25,7 @@ const updateStudent = z.object({
         email: z.string().email().optional(),
         contactNumber: z.string().optional(),
         gender: z.enum(["MALE", "FEMALE"]).optional(),
-        instituteId: z.string().optional(),
+        instituteId: z.string().uuid("Invalid Institute ID format").optional(),
     }),
 });
 

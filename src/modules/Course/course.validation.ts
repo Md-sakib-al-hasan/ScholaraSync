@@ -5,15 +5,21 @@ const createCourse = z.object({
         name: z.string({
             required_error: "Name is required",
         }),
-        year: z.number({
-            required_error: "Year is required",
+        code: z.string({
+            required_error: "Code is required",
         }),
+        credits: z.number({
+            required_error: "Credits are required",
+        }),
+        year: z.number().optional(),
     }),
 });
 
 const updateCourse = z.object({
     body: z.object({
         name: z.string().optional(),
+        code: z.string().optional(),
+        credits: z.number().optional(),
         year: z.number().optional(),
     }),
 });

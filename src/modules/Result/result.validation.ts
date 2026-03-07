@@ -4,10 +4,10 @@ const createResult = z.object({
     body: z.object({
         studentId: z.string({
             required_error: "Student ID is required",
-        }),
+        }).uuid("Invalid Student ID format"),
         courseId: z.string({
             required_error: "Course ID is required",
-        }),
+        }).uuid("Invalid Course ID format"),
         marks: z.number({
             required_error: "Marks are required",
         }),
@@ -22,8 +22,8 @@ const createResult = z.object({
 
 const updateResult = z.object({
     body: z.object({
-        studentId: z.string().optional(),
-        courseId: z.string().optional(),
+        studentId: z.string().uuid("Invalid Student ID format").optional(),
+        courseId: z.string().uuid("Invalid Course ID format").optional(),
         marks: z.number().optional(),
         grade: z.string().optional(),
         year: z.number().optional(),

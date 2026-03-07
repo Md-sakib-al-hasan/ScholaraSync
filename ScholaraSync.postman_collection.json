@@ -777,7 +777,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n    \"email\": \"student_new@gmail.com\",\n    \"password\": \"student123\",\n    \"name\": \"New Student\",\n    \"contactNumber\": \"01922222222\",\n    \"instituteId\": \"replace_with_institute_id\"\n}",
+                            "raw": "{\n    \"email\": \"student_new@gmail.com\",\n    \"password\": \"student123\",\n    \"name\": \"New Student\",\n    \"contactNumber\": \"01922222222\",\n    \"instituteId\": \"uuid_here\"\n}",
                             "options": {
                                 "raw": {
                                     "language": "json"
@@ -919,7 +919,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n    \"name\": \"Institute of Excellence\",\n    \"email\": \"ioe@gmail.com\",\n    \"location\": \"Chittagong\",\n    \"contactNumber\": \"01733333333\"\n}",
+                            "raw": "{\n    \"name\": \"Institute of Excellence\",\n    \"email\": \"ioe@gmail.com\",\n    \"contactNumber\": \"01733333333\",\n    \"location\": \"Chittagong\"\n}",
                             "options": {
                                 "raw": {
                                     "language": "json"
@@ -1303,7 +1303,7 @@
                         ],
                         "body": {
                             "mode": "raw",
-                            "raw": "{\n    \"studentId\": \"replace_with_student_id\",\n    \"courseId\": \"replace_with_course_id\",\n    \"grade\": \"A\",\n    \"marks\": 85,\n    \"year\": 2024\n}",
+                            "raw": "{\n    \"studentId\": \"student_uuid_here\",\n    \"courseId\": \"course_uuid_here\",\n    \"grade\": \"A\",\n    \"marks\": 85,\n    \"year\": 2024\n}",
                             "options": {
                                 "raw": {
                                     "language": "json"

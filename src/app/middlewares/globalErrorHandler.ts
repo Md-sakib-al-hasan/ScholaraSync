@@ -1,5 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
+import { Prisma } from "@prisma/client";
+import AppError from "../errors/AppError";
 
 const globalErrorHandler = (
   error: any,
@@ -7,10 +9,32 @@ const globalErrorHandler = (
   res: Response,
   next: NextFunction
 ) => {
-  res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
-    success: false,
-    message: error?.message || "Something went wrong!",
-    error: error,
+  let statusCode = StatusCodes.INTERNAL_SERVER_ERROR;
+  let success = false;
+  let message = error?.message || "Something went wrong!";
+  let errorDetails = error;
+
+  if (error instanceof Prisma.PrismaClientKnownRequestError) {
+    if (error.code === "P2002") {
+      statusCode = StatusCodes.CONFLICT;
+      message = "Unique constraint failed";
+      errorDetails = error.meta;
+    } else if (error.code === "P2025") {
+      statusCode = StatusCodes.NOT_FOUND;
+      message = (error.meta?.cause as string) || "Record not found";
+      errorDetails = error.meta;
+    }
+  } else if (error instanceof AppError) {
+    statusCode = error.statusCode;
+    message = error.message as string;
+  } else if (error instanceof Error) {
+    message = error.message;
+  }
+
+  res.status(statusCode).json({
+    success,
+    message,
+    error: errorDetails,
   });
 };
 

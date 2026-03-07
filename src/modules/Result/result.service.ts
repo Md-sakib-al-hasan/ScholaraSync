@@ -95,6 +95,10 @@ const getSingleResult = async (id: string): Promise<Result | null> => {
 };
 
 const updateResult = async (id: string, data: Partial<Result>): Promise<Result> => {
+    await prisma.result.findUniqueOrThrow({
+        where: { id },
+    });
+
     const result = await prisma.result.update({
         where: { id },
         data,
@@ -111,6 +115,10 @@ const updateResult = async (id: string, data: Partial<Result>): Promise<Result> 
 };
 
 const deleteResult = async (id: string): Promise<Result> => {
+    await prisma.result.findUniqueOrThrow({
+        where: { id },
+    });
+
     const result = await prisma.result.delete({
         where: { id },
     });
@@ -151,6 +159,8 @@ const getTopCoursesPerYear = async () => {
     // Group by year and take top for each year (simplified for now)
     const groupedByYear: any = {};
     result.forEach((course) => {
+        if (course.year === null) return; // Skip courses without a year
+
         if (!groupedByYear[course.year]) {
             groupedByYear[course.year] = course;
         } else if (course._count.results > groupedByYear[course.year]._count.results) {

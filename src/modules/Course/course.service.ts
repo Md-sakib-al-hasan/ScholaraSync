@@ -72,6 +72,10 @@ const getSingleCourse = async (id: string): Promise<Course | null> => {
 };
 
 const updateCourse = async (id: string, data: Partial<Course>): Promise<Course> => {
+    await prisma.course.findUniqueOrThrow({
+        where: { id },
+    });
+
     const result = await prisma.course.update({
         where: { id },
         data,
@@ -80,6 +84,10 @@ const updateCourse = async (id: string, data: Partial<Course>): Promise<Course> 
 };
 
 const deleteCourse = async (id: string): Promise<Course> => {
+    await prisma.course.findUniqueOrThrow({
+        where: { id },
+    });
+
     const result = await prisma.course.delete({
         where: { id },
     });

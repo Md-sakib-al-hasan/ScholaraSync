@@ -72,6 +72,10 @@ const getSingleInstitute = async (id: string): Promise<Institute | null> => {
 };
 
 const updateInstitute = async (id: string, data: Partial<Institute>): Promise<Institute> => {
+    await prisma.institute.findUniqueOrThrow({
+        where: { id },
+    });
+
     const result = await prisma.institute.update({
         where: { id },
         data,
@@ -80,6 +84,10 @@ const updateInstitute = async (id: string, data: Partial<Institute>): Promise<In
 };
 
 const deleteInstitute = async (id: string): Promise<Institute> => {
+    await prisma.institute.findUniqueOrThrow({
+        where: { id },
+    });
+
     const result = await prisma.institute.delete({
         where: { id },
     });

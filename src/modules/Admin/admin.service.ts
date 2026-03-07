@@ -114,6 +114,10 @@ const getSingleAdmin = async (id: string): Promise<Admin | null> => {
 };
 
 const updateAdmin = async (id: string, data: Partial<Admin>): Promise<Admin> => {
+    await prisma.admin.findUniqueOrThrow({
+        where: { id },
+    });
+
     const result = await prisma.admin.update({
         where: { id },
         data,
@@ -125,6 +129,10 @@ const updateAdmin = async (id: string, data: Partial<Admin>): Promise<Admin> => 
 };
 
 const deleteAdmin = async (id: string): Promise<Admin> => {
+    await prisma.admin.findUniqueOrThrow({
+        where: { id },
+    });
+
     const result = await prisma.admin.delete({
         where: { id },
     });

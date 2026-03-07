@@ -114,6 +114,10 @@ const getSingleTeacher = async (id: string): Promise<Teacher | null> => {
 };
 
 const updateTeacher = async (id: string, data: Partial<Teacher>): Promise<Teacher> => {
+    await prisma.teacher.findUniqueOrThrow({
+        where: { id },
+    });
+
     const result = await prisma.teacher.update({
         where: { id },
         data,
@@ -125,6 +129,10 @@ const updateTeacher = async (id: string, data: Partial<Teacher>): Promise<Teache
 };
 
 const deleteTeacher = async (id: string): Promise<Teacher> => {
+    await prisma.teacher.findUniqueOrThrow({
+        where: { id },
+    });
+
     const result = await prisma.teacher.delete({
         where: { id },
     });
